@@ -1,0 +1,15 @@
+{
+  "name": "Electricity Spot Market Simulation",
+  "description": "China electricity market simulation with perfect competition, oligopoly gaming, LMP, collusion, and risk-averse bidding models",
+  "keywords": [
+    "electricity-market",
+    "power-system",
+    "dc-opf",
+    "lmp",
+    "q-learning",
+    "game-theory",
+    "market-simulation",
+    "china-electricity"
+  ],
+  "python": ">=3.10"
+}

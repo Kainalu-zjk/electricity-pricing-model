@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "description": "中国电力现货市场参考数据集 — 用于电力市场仿真模型",
+    "sources": [
+      "广东电力交易中心 2024年度市场报告",
+      "陕西煤业(601225) 2024年度报告",
+      "中国核电(601985) / 中国广核(003816) 2024年度报告",
+      "中国电力企业联合会（中电联）2024年电力统计年报",
+      "国家能源局 2024年全国电力工业统计数据",
+      "Nature Scientific Data: 2015-2024年中国31省小时级电力负荷曲线 (doi:10.1038/s41597-026-07327-8)",
+      "北极星电力网 / 兰木达电力现货 2025年价格分析"
+    ],
+    "last_updated": "2026-07-01",
+    "notes": "所有价格单位为元/MWh（=0.001元/千瓦时），容量单位为MW。边际成本指短期边际成本（变动成本）。"
+  },
+  "market_prices": {
+    "description": "各省电力现货市场2024年年度均价",
+    "unit": "元/MWh (即元/兆瓦时，除以1000得元/千瓦时)",
+    "data": [
+      {"province": "广东", "price_type": "日前市场", "avg_price": 347, "year": 2024, "source": "广东电力交易中心年报"},
+      {"province": "广东", "price_type": "实时市场", "avg_price": 341, "year": 2024, "source": "广东电力交易中心年报"},
+      {"province": "山东", "price_type": "现货市场", "avg_price": 316, "year": 2024, "source": "中国电力市场发展报告"},
+      {"province": "山西", "price_type": "现货市场", "avg_price": 314, "year": 2024, "source": "中国电力市场发展报告"},
+      {"province": "甘肃", "price_type": "现货市场", "avg_price": 249, "year": 2024, "source": "中国电力市场发展报告"},
+      {"province": "蒙西", "price_type": "现货市场", "avg_price": 344, "year": "2025-01", "source": "北极星电力网"},
+      {"province": "蒙西", "price_type": "现货市场", "avg_price": 153, "year": "2025-04", "source": "北极星电力网"},
+      {"province": "广东", "price_type": "月度综合价", "avg_price": 373, "year": "2025-06", "source": "广东电力交易中心"}
+    ]
+  },
+  "price_limits": {
+    "description": "各省电力现货市场报价上下限",
+    "unit": "元/MWh",
+    "data": [
+      {"province": "广东", "price_cap": 1500, "price_floor": -100, "source": "广东电力交易规则"},
+      {"province": "山东", "price_cap": 1000, "price_floor": -100, "source": "山东电力交易规则"},
+      {"province": "山西", "price_cap_primary": 800, "price_cap_secondary": 566, "price_floor": 0, "source": "山西电力交易规则"}
+    ]
+  },
+  "generator_marginal_costs": {
+    "description": "各类型发电机组的短期边际成本（变动成本）",
+    "unit": "元/MWh",
+    "notes": "煤电成本基于2024年秦皇岛港5500大卡动力煤均价约857元/吨。各机组因效率不同有±3~5%差异。",
+    "data": [
+      {
+        "type": "核电",
+        "marginal_cost": 80,
+        "cost_range_min": 50,
+        "cost_range_max": 120,
+        "fuel_cost": 50,
+        "fuel_cost_percent": 60,
+        "heat_rate_kcal_kwh": null,
+        "source": "中国核电、中国广核2024年报。燃料成本约50元/MWh，运维+后处理约30元/MWh"
+      },
+      {
+        "type": "煤电大 (超超临界 660MW)",
+        "marginal_cost": 220,
+        "cost_range_min": 200,
+        "cost_range_max": 250,
+        "coal_consumption_g_kwh": 290,
+        "heat_rate_kcal_kwh": 2900,
+        "source": "陕西煤业2024年报。超超临界机组供电煤耗约290g/kWh，燃料成本~200元/MWh，环保+其他变动约20元/MWh"
+      },
+      {
+        "type": "煤电中 (超临界 350MW)",
+        "marginal_cost": 300,
+        "cost_range_min": 275,
+        "cost_range_max": 330,
+        "coal_consumption_g_kwh": 310,
+        "heat_rate_kcal_kwh": 3100,
+        "source": "中电联统计。超临界供电煤耗约310g/kWh"
+      },
+      {
+        "type": "煤电小 (亚临界 200MW)",
+        "marginal_cost": 380,
+        "cost_range_min": 350,
+        "cost_range_max": 420,
+        "coal_consumption_g_kwh": 340,
+        "heat_rate_kcal_kwh": 3400,
+        "source": "行业通用数据。亚临界机组供电煤耗约330-350g/kWh"
+      },
+      {
+        "type": "气电 CCGT (联合循环)",
+        "marginal_cost": 480,
+        "cost_range_min": 400,
+        "cost_range_max": 550,
+        "source": "天然气发电燃料成本高于煤电。参考气价约3元/立方米，联合循环热耗率~0.2立方米/kWh"
+      },
+      {
+        "type": "燃机调峰 (单循环)",
+        "marginal_cost": 700,
+        "cost_range_min": 600,
+        "cost_range_max": 850,
+        "source": "单循环效率低，热耗率约0.25-0.3立方米/kWh。启停频繁需计额外损耗"
+      },
+      {
+        "type": "水电",
+        "marginal_cost": 12,
+        "cost_range_min": 5,
+        "cost_range_max": 30,
+        "source": "变动成本极低（无燃料成本），主要为运维费用"
+      },
+      {
+        "type": "抽水蓄能",
+        "marginal_cost": 100,
+        "cost_range_min": 80,
+        "cost_range_max": 150,
+        "source": "抽水耗电成本（抽4度发3度，效率75%），按抽水电价折算"
+      },
+      {
+        "type": "风电",
+        "marginal_cost": 3,
+        "cost_range_min": 1,
+        "cost_range_max": 10,
+        "source": "无燃料成本，变动成本极低（运维）"
+      },
+      {
+        "type": "光伏",
+        "marginal_cost": 2,
+        "cost_range_min": 1,
+        "cost_range_max": 8,
+        "source": "无燃料成本，变动成本极低（运维）"
+      }
+    ]
+  },
+  "generator_technical_params": {
+    "description": "发电机组典型运行约束参数",
+    "unit": "容量MW, 时间小时, 比率%",
+    "data": [
+      {"type": "核电", "min_output_pct": 80, "ramp_rate_pct_h": 20, "min_up_h": 24, "min_down_h": 24, "forced_outage_pct": 2},
+      {"type": "煤电大 (超超临界)", "min_output_pct": 50, "ramp_rate_pct_h": 50, "min_up_h": 6, "min_down_h": 6, "forced_outage_pct": 4},
+      {"type": "煤电中 (超临界)", "min_output_pct": 50, "ramp_rate_pct_h": 55, "min_up_h": 4, "min_down_h": 4, "forced_outage_pct": 5},
+      {"type": "煤电小 (亚临界)", "min_output_pct": 55, "ramp_rate_pct_h": 60, "min_up_h": 3, "min_down_h": 3, "forced_outage_pct": 6},
+      {"type": "气电 CCGT", "min_output_pct": 40, "ramp_rate_pct_h": 80, "min_up_h": 2, "min_down_h": 2, "forced_outage_pct": 3},
+      {"type": "燃机调峰", "min_output_pct": 30, "ramp_rate_pct_h": 100, "min_up_h": 1, "min_down_h": 1, "forced_outage_pct": 4},
+      {"type": "水电", "min_output_pct": 10, "ramp_rate_pct_h": 100, "min_up_h": 0, "min_down_h": 0, "forced_outage_pct": 1},
+      {"type": "抽水蓄能", "min_output_pct": 0, "ramp_rate_pct_h": 100, "min_up_h": 0, "min_down_h": 0, "forced_outage_pct": 1},
+      {"type": "风电", "min_output_pct": 0, "ramp_rate_pct_h": 100, "min_up_h": 0, "min_down_h": 0, "forced_outage_pct": 5},
+      {"type": "光伏", "min_output_pct": 0, "ramp_rate_pct_h": 100, "min_up_h": 0, "min_down_h": 0, "forced_outage_pct": 5}
+    ]
+  },
+  "emission_factors": {
+    "description": "各类型机组碳排放强度",
+    "unit": "吨CO2/MWh",
+    "data": [
+      {"type": "核电", "co2_intensity": 0.0, "source": "IAEA"},
+      {"type": "煤电", "co2_intensity": 0.82, "source": "中电联2024，全国煤电平均碳排放强度"},
+      {"type": "气电 CCGT", "co2_intensity": 0.35, "source": "IPCC排放因子数据库"},
+      {"type": "燃机调峰", "co2_intensity": 0.40, "source": "IPCC排放因子数据库"},
+      {"type": "水电", "co2_intensity": 0.0, "source": "全生命周期极低"},
+      {"type": "风电", "co2_intensity": 0.0, "source": "运行阶段零碳"},
+      {"type": "光伏", "co2_intensity": 0.0, "source": "运行阶段零碳"}
+    ]
+  },
+  "national_installed_capacity": {
+    "description": "2024年全国发电装机容量",
+    "unit": "万千瓦",
+    "source": "国家能源局、中电联2024年电力统计年报",
+    "data_by_year": {
+      "2024": {
+        "total": 335000,
+        "breakdown": [
+          {"type": "煤电", "capacity": 119498, "share_pct": 35.7},
+          {"type": "气电", "capacity": 14367, "share_pct": 4.3},
+          {"type": "生物质", "capacity": 4599, "share_pct": 1.4},
+          {"type": "水电（含抽蓄）", "capacity": 43595, "share_pct": 13.0},
+          {"type": "核电", "capacity": 6083, "share_pct": 1.8},
+          {"type": "风电", "capacity": 52068, "share_pct": 15.5},
+          {"type": "光伏", "capacity": 89000, "share_pct": 26.5}
+        ]
+      },
+      "2025": {
+        "total": 389134,
+        "breakdown": [
+          {"type": "煤电", "capacity": 125933, "share_pct": 32.4},
+          {"type": "气电", "capacity": 16410, "share_pct": 4.2},
+          {"type": "生物质", "capacity": 4743, "share_pct": 1.2},
+          {"type": "水电（含抽蓄）", "capacity": 44802, "share_pct": 11.5},
+          {"type": "核电", "capacity": 6248, "share_pct": 1.6},
+          {"type": "风电", "capacity": 64001, "share_pct": 16.4},
+          {"type": "光伏", "capacity": 120173, "share_pct": 30.9}
+        ]
+      }
+    }
+  },
+  "typical_load_profile": {
+    "description": "典型日负荷曲线形状系数（基于中国省级电网实际数据）",
+    "unit": "峰值的比例（1.00 = 日峰值负荷）",
+    "source": "Nature Scientific Data 中国31省负荷数据集 + 各电力交易中心公开信息",
+    "weekday_shape": [
+      {"hour": 0, "factor": 0.48}, {"hour": 1, "factor": 0.46},
+      {"hour": 2, "factor": 0.45}, {"hour": 3, "factor": 0.44},
+      {"hour": 4, "factor": 0.43}, {"hour": 5, "factor": 0.44},
+      {"hour": 6, "factor": 0.48}, {"hour": 7, "factor": 0.55},
+      {"hour": 8, "factor": 0.66}, {"hour": 9, "factor": 0.78},
+      {"hour": 10, "factor": 0.86}, {"hour": 11, "factor": 0.88},
+      {"hour": 12, "factor": 0.85}, {"hour": 13, "factor": 0.80},
+      {"hour": 14, "factor": 0.76}, {"hour": 15, "factor": 0.78},
+      {"hour": 16, "factor": 0.82}, {"hour": 17, "factor": 0.90},
+      {"hour": 18, "factor": 0.96}, {"hour": 19, "factor": 1.00},
+      {"hour": 20, "factor": 0.97}, {"hour": 21, "factor": 0.88},
+      {"hour": 22, "factor": 0.72}, {"hour": 23, "factor": 0.58}
+    ],
+    "weekend_factor": 0.90,
+    "notes": "周末负荷整体约为工作日的88-93%。形状形态：凌晨低谷0.43-0.48 → 早峰0.86-0.88 → 午间回落0.76-0.85 → 晚峰0.96-1.00"
+  },
+  "load_profile_by_province": {
+    "description": "各省典型负荷曲线特征",
+    "source": "百度贴吧 '部分省市典型电力日负荷曲线' + 电网公司公开报告",
+    "data": [
+      {"province": "广东", "peak_valley_diff": "大(>40%)", "characteristic": "三峰两谷型，午休低谷明显，夜间负荷高"},
+      {"province": "北京", "peak_valley_diff": "大", "characteristic": "三产和生活用电占比高，峰谷鲜明"},
+      {"province": "浙江", "peak_valley_diff": "约46%", "characteristic": "与广东类似，峰谷差明显"},
+      {"province": "江苏", "peak_valley_diff": "约26%", "characteristic": "轻重工业均衡，曲线较平缓"},
+      {"province": "福建", "peak_valley_diff": "约36%", "characteristic": "三产和生活用电较好"},
+      {"province": "蒙西、冀北", "peak_valley_diff": "小", "characteristic": "高耗能产业为主，负荷几乎无波动"}
+    ]
+  },
+  "oligopoly_reference": {
+    "description": "中国电力市场集中度参考数据（HHI指数和CRn指标）",
+    "notes": "HHI<1000为竞争型，1000-1800为中度集中，>1800为高度集中",
+    "data": [
+      {"market": "广东", "year": 2024, "hhi": null, "note": "五大发电集团+地方国企主导，前5大发电集团装机构成约60%"},
+      {"market": "山东", "year": 2024, "hhi": null, "note": "煤电机组为主，华能、华电、国能等央企占大部分份额"},
+      {"market": "山西", "year": 2024, "hhi": null, "note": "煤电大省，前4大集团占约55%装机"}
+    ]
+  }
+}
